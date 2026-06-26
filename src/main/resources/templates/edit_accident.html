@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editare Accident</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; padding: 40px; }
+        .form-card { background: white; padding: 25px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; }
+        input, select, textarea { padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .btn-save { background: #007bff; color: white; border: none; padding: 12px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+        .btn-cancel { color: #666; text-decoration: none; margin-left: 15px; }
+    </style>
+</head>
+<body>
+<div class="form-card">
+    <h2>Modificare Raport Accident</h2>
+    <form th:action="@{/accidente/update}" th:object="${accident}" method="post">
+
+        <div class="form-group">
+            <label>ID Accident (ID-ul nu se schimba):</label>
+            <input type="number" th:field="*{idAccident}" readonly>
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1;">
+                <label>Data:</label>
+                <input type="date" th:field="*{dataAccident}" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label>Ora:</label>
+                <input type="time" th:field="*{ora}" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Descriere:</label>
+            <textarea th:field="*{descriere}" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Severitate (1-10):</label>
+            <input type="number" th:field="*{severitate}" min="1" max="10">
+        </div>
+
+        <div class="form-group">
+            <label>Angajat Implicat:</label>
+            <select th:field="*{idAngajat}" required>
+                <option th:each="ang : ${listaAngajati}"
+                        th:value="${ang.idAngajat}"
+                        th:text="${ang.nume + ' ' + ang.prenume}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Zona Fabricii:</label>
+            <select th:field="*{idZona}" required>
+                <option th:each="z : ${listaZone}"
+                        th:value="${z.id_zona}"
+                        th:text="${z.denumire}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-save">Salvează Modificările</button>
+        <a href="/accidente" class="btn-cancel">Anulează</a>
+    </form>
+</div>
+</body>
+</html>

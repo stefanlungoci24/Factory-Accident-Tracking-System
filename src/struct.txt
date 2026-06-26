@@ -1,0 +1,36 @@
+Folder PATH listing
+Volume serial number is B412-64CA
+C:.
+|   struct.txt
+|   
++---main
+|   +---java
+|   |   \---com
+|   |       \---example
+|   |           \---proiectBD
+|   |               |   ProiectBdApplication.java
+|   |               |   
+|   |               +---controller
+|   |               |       LoginController.java
+|   |               |       
+|   |               +---model
+|   |               |       UserLogin.java
+|   |               |       
+|   |               \---repository
+|   |                       UserRepository.java
+|   |                       
+|   \---resources
+|       |   application.properties
+|       |   
+|       +---static
+|       \---templates
+|               home.html
+|               login.html
+|               
+\---test
+    \---java
+        \---com
+            \---example
+                \---proiectBD
+                        ProiectBdApplicationTests.java
+                        

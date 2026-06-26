@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestiune Angajati</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .nav { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<div class="nav">
+    <a href="/home">Acasa</a> | <a href="/accidente">Registru Accidente</a>
+</div>
+<h2>Lista Angajatilor din Fabrica</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Nume</th>
+        <th>Prenume</th>
+        <th>Funcție</th>
+        <th>Salariu</th>
+        <th>Departament</th> </tr>
+    </thead>
+    <tbody>
+    <tr th:each="angajat : ${angajati}">
+        <td th:text="${angajat.nume}"></td>
+        <td th:text="${angajat.prenume}"></td>
+        <td th:text="${angajat.functie}"></td>
+        <td th:text="${angajat.salariu}"></td>
+        <td th:text="${angajat.numeDepartament}"></td>
+        <td>
+            <a th:href="@{/angajati/sterge/{id}(id=${angajat.idAngajat})}"
+               onclick="return confirm('Sigur doriti sa stergeti acest angajat?')"
+               style="color: red; text-decoration: none;">Sterge</a>
+            <a th:href="@{/angajati/edit/{id}(id=${angajat.idAngajat})}"
+               style="color: blue; text-decoration: none; margin-right: 10px;">Editeaza</a>
+        </td></tr>
+    </tbody>
+</table>
+<div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>Cautare Angajat</h3>
+    <form action="/angajati/cautare" method="get">
+        <input type="text" name="nume" placeholder="Introduceți numele..." required>
+        <button type="submit">Cauta</button>
+    </form>
+</div>
+
+<div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>Adaugare Angajat Nou </h3>
+    <form action="/angajati/adauga" method="post">
+        <input type="number" name="idAngajat" placeholder="ID Unic" required>
+        <input type="text" name="nume" placeholder="Nume" required>
+        <input type="text" name="prenume" placeholder="Prenume" required>
+
+        <select name="sex">
+            <option value="M">Masculin</option>
+            <option value="F">Feminin</option>
+        </select>
+
+        <input type="text" name="cnp" placeholder="CNP">
+        <input type="text" name="functie" placeholder="Functie">
+        <input type="text" name="telefon" placeholder="Telefon">
+        <input type="text" name="judet" placeholder="Judet">
+
+        <label>Data Angajare:</label>
+        <input type="date" name="dataAngajare" required>
+
+        <input type="number" step="0.01" name="salariu" placeholder="Salariu">
+
+        <label>Data Nasterii:</label>
+        <input type="date" name="dataNasterii" required>
+
+        <select name="idDepartament">
+            <option value="1">Productie</option>
+            <option value="2">Mentenanta</option>
+            <option value="3">Logistica</option>
+            <option value="4">Calitate</option>
+            <option value="5">Resurse Umane</option>
+        </select>
+
+        <button type="submit">Salveaza Angajat</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registru Accidente</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #d9534f; color: white; }
+        .form-section { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .form-group { margin-bottom: 10px; display: flex; flex-direction: column; }
+        .nav { margin-bottom: 20px; }
+        .btn-edit { color: #007bff; text-decoration: none; font-weight: bold; }
+        .btn-delete { color: #d9534f; text-decoration: none; font-weight: bold; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a href="/home">Acasa</a> | <a href="/angajati">Gestiune Angajati</a>
+    </div>
+
+    <h2>Registrul de Accidente - Evidenta Fabrica</h2>
+
+    <div class="form-section">
+        <h3>Raporteaza un Accident Nou</h3>
+        <form th:action="@{/accidente/adauga}" method="post">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>ID Accident (Unic):</label>
+                    <input type="number" name="idAccident" required>
+                </div>
+                <div class="form-group">
+                    <label>Data:</label>
+                    <input type="date" name="dataAccident" required>
+                </div>
+                <div class="form-group">
+                    <label>Ora:</label>
+                    <input type="time" name="ora" required>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top:10px;">
+                <label>Descriere eveniment:</label>
+                <textarea name="descriere" rows="2" placeholder="Ce s-a intamplat..."></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top:10px;">
+                <div class="form-group">
+                    <label>Severitate (1-10):</label>
+                    <input type="number" name="severitate" min="1" max="10">
+                </div>
+                <div class="form-group">
+                    <label>Angajat Implicat:</label>
+                    <select name="idAngajat" required>
+                        <option value="">Selecteaza Angajat</option>
+                        <option th:each="ang : ${listaAngajati}"
+                                th:value="${ang.idAngajat}"
+                                th:text="${ang.nume + ' ' + ang.prenume}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Zona Fabricii:</label>
+                    <select name="idZona" required>
+                        <option value="">Selecteaza Zona</option>
+                        <option th:each="z : ${listaZone}"
+                                th:value="${z.id_zona}"
+                                th:text="${z.denumire}"></option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" style="margin-top:15px; background: #28a745; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px;">
+                Inregistreaza Accident
+            </button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Data / Ora</th>
+            <th>Descriere</th>
+            <th>Severitate</th>
+            <th>Angajat</th>
+            <th>Zona</th>
+            <th>Actiuni</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="acc : ${accidente}">
+            <td><span th:text="${acc.dataAccident}"></span> / <span th:text="${acc.ora}"></span></td>
+            <td th:text="${acc.descriere}"></td>
+            <td th:text="${acc.severitate}"></td>
+            <td th:text="${acc.numeAngajat}"></td>
+            <td th:text="${acc.numeZona}"></td>
+            <td>
+                <a th:href="@{/accidente/edit/{id}(id=${acc.idAccident})}" class="btn-edit">Editeaza</a>
+                <a th:href="@{/accidente/sterge/{id}(id=${acc.idAccident})}"
+                   class="btn-delete"
+                   onclick="return confirm('Sigur doriti sa stergeti acest raport?')">Sterge</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div style="margin-top: 30px; background: white; padding: 15px; border-radius: 8px;">
+    <h3>📍 Administrare Zone</h3>
+    <table style="width: 100%; font-size: 0.9em;">
+        <thead>
+        <tr>
+            <th>Denumire Zona</th>
+            <th>Departament Responsabil</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="z : ${zoneAdmin}">
+            <td th:text="${z.numeZona}"></td>
+            <td th:text="${z.numeDepartament}" style="font-weight: bold; color: #007bff;"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

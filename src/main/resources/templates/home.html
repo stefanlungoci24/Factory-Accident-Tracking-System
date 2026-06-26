@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard - Evidenta Accidente</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f4f9; margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; text-align: center; }
+        .grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 300px; text-align: left; }
+        .nav-links { margin-bottom: 30px; }
+        .btn { padding: 10px 15px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85em; margin-top: 10px; }
+        th, td { border-bottom: 1px solid #eee; padding: 5px; text-align: left; }
+        .error-text { color: #888; font-style: italic; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="nav-links">
+        <a href="/logout" style="float: right; color: red;">Deconectare</a>
+        <a href="/angajati" class="btn">Gestiune Angajati</a>
+        <a href="/accidente" class="btn" style="background: #d9534f;">Registru Accidente</a>
+    </div>
+
+    <h1>Tablou de Bord - Statistici Fabrica</h1>
+
+    <div class="grid">
+        <div class="card">
+            <h3 style="color: #d9534f;">Zone de Risc</h3>
+            <ul th:if="${maxRiskZones != null and !maxRiskZones.empty}">
+                <li th:each="zona : ${maxRiskZones}" th:text="${zona}" style="font-weight: bold; color: #d9534f;"></li>
+            </ul>
+            <p class="error-text" th:if="${maxRiskZones == null or maxRiskZones.empty}">Nicio zona critica identificata.</p>
+        </div>
+
+        <div class="card">
+            <h3>Salarii Peste Medie</h3>
+            <ul th:if="${highEarners != null and !highEarners.empty}">
+                <li th:each="ang : ${highEarners}" th:text="${ang.nume + ' ' + ang.prenume}"></li>
+            </ul>
+            <p class="error-text" th:if="${highEarners == null or highEarners.empty}">Fara date.</p>
+        </div>
+
+        <div class="card">
+            <h3>Departamente cu Risc</h3>
+            <ul th:if="${riskDepts != null and !riskDepts.empty}">
+                <li th:each="dept : ${riskDepts}" th:text="${dept}"></li>
+            </ul>
+            <p class="error-text" th:if="${riskDepts == null or riskDepts.empty}">Fara date.</p>
+        </div>
+
+        <div class="card" style="width: 450px;">
+            <h3>Echipamente implicate in accidente</h3>
+            <table th:if="${echipamenteAccidentate != null and !echipamenteAccidentate.empty}">
+                <thead>
+                <tr><th>Echipament</th><th>Detalii Accident</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${echipamenteAccidentate}">
+                    <td th:text="${item.numeEchipament}"></td>
+                    <td th:text="${item.detaliiAccident}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="error-text" th:if="${echipamenteAccidentate == null or echipamenteAccidentate.empty}">Fara incidente raportate.</p>
+        </div>
+
+        <div class="card" style="width: 450px;">
+            <h3>Istoric Compensari Financiare</h3>
+            <table th:if="${listaCompensatii != null and !listaCompensatii.empty}">
+                <thead>
+                <tr><th>Angajat</th><th>Compensatie</th><th>Data</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${listaCompensatii}">
+                    <td th:text="${c.Nume + ' ' + c.Prenume}"></td>
+                    <td th:text="${c.Compensatie + ' RON'}" style="font-weight: bold; color: green;"></td>
+                    <td th:text="${c.DataRaport}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="error-text" th:if="${listaCompensatii == null or listaCompensatii.empty}">Fara rapoarte financiare.</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h3>Audit Compensatii Accident</h3>
+        <form action="/home" method="get">
+            <label>Compensatie mai mare de:</label>
+            <input type="number" name="minSuma" th:value="${currentMinSuma}" required>
+            <button type="submit">Filtreaza</button>
+        </form>
+        <div th:if="${compensated != null and !compensated.empty}" style="margin-top: 15px;">
+            <span th:each="c : ${compensated}" th:text="${c.nume + ' ' + c.prenume + '; '}"></span>
+        </div>
+        <p class="error-text" th:if="${compensated == null or compensated.empty}">Nu s-au gasit angajati pentru aceasta suma.</p>
+    </div>
+</div>
+
+</body>
+</html>
